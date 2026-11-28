@@ -1,7 +1,7 @@
-// The example page.  Replace it, list.js, and the sections in index.html with the app's own.
-import { newId } from "./lekha/entries.js";
-import { open } from "./lekha/lekha.js";
-import { adder, ask, card, h } from "./lekha/ui.js";
+// The example page: a list.
+import { newId } from "../lib/entries.js";
+import { open } from "../lib/lekha.js";
+import { adder, ask, card, h } from "../lib/ui.js";
 import { done, initial, pending, reduce, snapshot } from "./list.js";
 
 let lekha;

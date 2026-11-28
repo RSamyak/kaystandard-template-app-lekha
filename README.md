@@ -2,16 +2,20 @@
 
 The template for a lekha: a page whose records are a log of events, kept in a repo the owner controls.  The example is a list.  It is at [rsamyak.github.io/kaystandard-template-app-lekha](https://rsamyak.github.io/kaystandard-template-app-lekha/).
 
-`lekha/` is the shared part: the frame, the theme, the books, sync, and the remotes.  The frame is the header, the tabs, Settings last, and the phone and desktop layout.  An app supplies a reducer and its tabs, and draws only inside them.
+```
+index.html   the page and its tabs
+sw.js        keeps the app's files for offline use
+app/         the app: its book and its page
+lib/         the frame, the books, sync, the remotes, and the parts
+```
+
+The frame is the header, the tabs, Settings last, and the phone and desktop layout.  The app draws only inside its own tabs.
 
 ## Start an app
 
 1. On GitHub, use this template.  Turn on Pages, from `main`, at the root.
 2. Make the app's data template, `<app>-template-data`, from [kaystandard-template-app-lekha-data](https://github.com/RSamyak/kaystandard-template-app-lekha-data), with the app's own sample.
-3. Replace `list.js`, `app.js`, `list.test.mjs`, the sections in `index.html`, and `icon.svg`.  Set the name and `--accent` in `index.html`.
-4. Run `scripts/update-lekha.sh` once, to record which `lekha/` the app has.
-
-An app does not edit `lekha/`.  Fixes go to this template, and each app takes them with `scripts/update-lekha.sh`.
+3. Replace `app/`, the sections and title in `index.html`, and `icon.svg`.  Change `lib/` as the app needs.
 
 ## The app
 
@@ -24,8 +28,8 @@ open({ name: "Fuel", noun: "vehicle", reduce, initial, render, snapshot });
 - `snapshot(state)` returns `{ columns, rows }`, the book as it stands.  Settings downloads it as CSV and as JSON.  Export downloads the log, which Import reads back.
 - Each `<section id="…" data-tab="…">` in `<main>` is a tab.  Two to four, one word each.  Settings is added last.
 - `books: "one"` for an app with a single book.
-- An event is `{ kind, … }`.  The time and device are added.  Kinds starting `lekha.` are the template's.
-- `lekha/entries.js` keeps versioned entries; `lekha/money.js` exact amounts; `lekha/dates.js` dates; `lekha/ui.js` the parts.
+- An event is `{ kind, … }`.  The time and device are added.  Kinds starting `lekha.` are the frame's.
+- `lib/entries.js` keeps versioned entries; `lib/money.js` exact amounts; `lib/dates.js` dates; `lib/ui.js` the parts.
 
 ## Records
 

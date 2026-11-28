@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fold } from "./lekha/book.js";
-import { createStore } from "./lekha/store.js";
-import { sync } from "./lekha/sync.js";
-import { memoryKv, memoryRepo } from "./lekha/testing.js";
+import { fold } from "../lib/book.js";
+import { createStore } from "../lib/store.js";
+import { sync } from "../lib/sync.js";
+import { memoryKv, memoryRepo } from "../lib/testing.js";
 import { done, initial, pending, reduce, snapshot } from "./list.js";
 
 const item = (entry, text, rest = {}) => ({ kind: "item", entry, text, done: false, ...rest });

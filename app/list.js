@@ -1,5 +1,5 @@
 // The example book: a list.  Each item is an entry; adding, editing, striking, and removing are versions.
-import { standing, track } from "./lekha/entries.js";
+import { standing, track } from "../lib/entries.js";
 
 export const initial = () => ({ items: new Map() });
 
