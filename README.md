@@ -26,6 +26,7 @@ open({ name: "Fuel", noun: "vehicle", reduce, initial, render, snapshot });
 - `reduce(state, event)` folds one of the app's events into state.  Pure.  `initial()` is an empty book.
 - `render(lekha)` draws `lekha.state` into the app's sections, and calls `lekha.append(event)` for a change.
 - `snapshot(state)` returns `{ columns, rows }`, the book as it stands.  Settings downloads it as CSV and as JSON.  Export downloads the log, which Import reads back.
+- `settings(lekha)` returns the app's own controls for the open book.  They sit in the book's card in Settings.
 - Each `<section id="…" data-tab="…">` in `<main>` is a tab.  Two to four, one word each.  Settings is added last.
 - `books: "one"` for an app with a single book.
 - An event is `{ kind, … }`.  The time and device are added.  Kinds starting `lekha.` are the frame's.
