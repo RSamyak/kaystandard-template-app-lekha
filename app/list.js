@@ -1,20 +1,11 @@
-// The example book: a list.  Each item is an entry; adding, editing, striking, and removing are versions.
-import { standing, track } from "../lib/entries.js";
+// The example: a list.  Each item is a row; its date is the day it was added.
 
-export const initial = () => ({ items: new Map() });
+export const pending = (rows) => rows.filter((item) => !item.done);
+export const done = (rows) => rows.filter((item) => item.done);
 
-export function reduce(state, event) {
-  if (event.kind === "item") track(state.items, event);
-  return state;
-}
-
-export const pending = (state) => standing(state.items).filter((item) => !item.done);
-export const done = (state) => standing(state.items).filter((item) => item.done);
-
-// The book as it stands.  Superseded versions and withdrawn items are left out.
-export function snapshot(state) {
+export function snapshot(rows) {
   return {
-    columns: ["entry", "text", "done", "created"],
-    rows: standing(state.items).map(({ entry, text, done, created }) => ({ entry, text, done, created })),
+    columns: ["id", "date", "text", "done"],
+    rows: rows.map(({ id, date, text, done }) => ({ id, date, text, done })),
   };
 }
