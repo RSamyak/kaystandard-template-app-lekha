@@ -40,6 +40,7 @@ open({ name: "Fuel", noun: "vehicle", chunk, sort, render, snapshot, settings })
 - `snapshot(rows, info)` returns `{ columns, rows }`.  Settings downloads it as CSV and as JSON.
 - `settings(lekha)` returns the app's own controls for the open account.  They sit in the account's card in Settings.
 - `lekha.accounts()` and `lekha.rows(slug)` read across accounts, for a summary.
+- `book: true` is for an app over the whole book.  No account is open and there is no picker; a change names its account, `lekha.put(row, slug)`.
 - Each `<section id="…" data-tab="…">` in `<main>` is a tab.  Two to four, one word each.  Settings is added last.
 - `lib/money.js` keeps exact amounts; `lib/dates.js` dates; `lib/ui.js` the parts.
 
